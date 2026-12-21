@@ -1,0 +1,1129 @@
+{
+  "version": 1,
+  "commands": [
+    {
+      "name": "get_state",
+      "description": "Overview of the app: project name, surveys, selection, active tool, view mode, language, theme, undo/redo availability.",
+      "readOnly": true,
+      "input": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_survey",
+      "description": "Full details of a survey: backgrounds, height, every element (geometry, parameters, gross/net quantity, subtraction links, summarizers) and the survey total (only when all elements have the same dimension).",
+      "readOnly": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "surveyId": {
+            "type": "string",
+            "description": "Survey id. Defaults to the currently selected survey."
+          }
+        }
+      }
+    },
+    {
+      "name": "get_report",
+      "description": "The complete calculation report as JSON: every survey with element rows (base, parameters, formula text, gross, subtractions, net) and every summarizer with its items and total.",
+      "readOnly": true,
+      "input": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_element",
+      "description": "One element of a survey with its geometry, parameters, gross / net quantity, subtraction link, the elements subtracted from it, its summarizers and (geometric net mode) its issues.",
+      "readOnly": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "surveyId": {
+            "type": "string",
+            "description": "Survey id. Defaults to the currently selected survey."
+          },
+          "elementId": {
+            "type": "string",
+            "description": "Element id"
+          }
+        },
+        "required": [
+          "elementId"
+        ]
+      }
+    },
+    {
+      "name": "list_plans",
+      "description": "List the imported plans (image / PDF page / DXF) with their scale, calibration state and image correction.",
+      "readOnly": true,
+      "input": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_plan_geometry",
+      "description": "What the app extracted from a plan, in survey-world meters (the survey background offset applied): snap points (PDF vector line ends, DXF points), DXF line segments and DXF texts. Use it to place elements exactly on the drawing. Raster images have no extracted geometry. Optional window (bbox) and limit.",
+      "readOnly": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "planId": {
+            "type": "string",
+            "description": "Plan id"
+          },
+          "surveyId": {
+            "type": "string",
+            "description": "Survey whose background offset is applied. Defaults to the active survey if the plan is its background, otherwise no offset."
+          },
+          "bbox": {
+            "type": "object",
+            "description": "Only items inside this window (meters)",
+            "properties": {
+              "minX": {
+                "type": "number",
+                "description": "m"
+              },
+              "minY": {
+                "type": "number",
+                "description": "m"
+              },
+              "maxX": {
+                "type": "number",
+                "description": "m"
+              },
+              "maxY": {
+                "type": "number",
+                "description": "m"
+              }
+            },
+            "required": [
+              "minX",
+              "minY",
+              "maxX",
+              "maxY"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "description": "Max items per list (default 2000); `truncated` tells if more exist."
+          }
+        },
+        "required": [
+          "planId"
+        ]
+      }
+    },
+    {
+      "name": "list_summarizers",
+      "description": "List the summarizers (totals over same-dimension elements, possibly from several surveys) with items and totals.",
+      "readOnly": true,
+      "input": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "new_project",
+      "description": "Discard the current project and start an empty one with a single empty survey.",
+      "input": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "set_net_mode",
+      "description": "Set how net quantities are computed. arithmetic (default) = gross − sum of the subtracted elements' net values (matches the Excel formulas). geometric = volume elements are cut with the true solids of their subtractions in the shared geometric kernel (manifold WASM; loaded on demand): a subtraction that sticks out of its parent or two overlapping subtractions are handled correctly and reported in `issues` of get_survey / get_element. Volume / strip-volume elements (solids) and area / strip-area elements (plan polygons, the slope factor of the parent) change; line elements do not.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "arithmetic",
+              "geometric"
+            ],
+            "description": "The net mode"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "rename_project",
+      "description": "Rename the project.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "New name"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "save_project",
+      "description": "Serialize the project (including the plan source files) to a .tp3d file and return it base64-encoded.",
+      "readOnly": true,
+      "input": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "load_project",
+      "description": "Replace the current project with a .tp3d file (base64).",
+      "input": {
+        "type": "object",
+        "properties": {
+          "dataBase64": {
+            "type": "string",
+            "description": "Base64 content of the .tp3d file"
+          }
+        },
+        "required": [
+          "dataBase64"
+        ]
+      }
+    },
+    {
+      "name": "export_ifc",
+      "description": "Export the project as an IFC4 file (returned base64-encoded).",
+      "readOnly": true,
+      "input": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "export_xlsx",
+      "description": "Export surveys and summarizers with formulas as an Excel .xlsx file (returned base64-encoded).",
+      "readOnly": true,
+      "input": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "export_html",
+      "description": "Export surveys and summarizers as a self-contained HTML table document (returned as text and base64).",
+      "readOnly": true,
+      "input": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "reset_app",
+      "description": "DESTRUCTIVE: clear the project and all stored settings (language, theme, cookie choice, API connection) and reload the app. Requires confirm=true.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "confirm": {
+            "type": "boolean",
+            "description": "Must be true"
+          }
+        },
+        "required": [
+          "confirm"
+        ]
+      }
+    },
+    {
+      "name": "create_survey",
+      "description": "Create a new empty survey and select it. Returns its id.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Survey name"
+          }
+        }
+      }
+    },
+    {
+      "name": "update_survey",
+      "description": "Change a survey: name, base height (m), 2D / 3D background colors.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "surveyId": {
+            "type": "string",
+            "description": "Survey id. Defaults to the currently selected survey."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name"
+          },
+          "baseHeight": {
+            "type": "number",
+            "description": "Survey height in meters"
+          },
+          "bg2d": {
+            "type": "string",
+            "description": "2D background color"
+          },
+          "bg3d": {
+            "type": "string",
+            "description": "3D background color"
+          }
+        }
+      }
+    },
+    {
+      "name": "select_survey",
+      "description": "Make a survey the active one.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "surveyId": {
+            "type": "string",
+            "description": "Survey id"
+          }
+        },
+        "required": [
+          "surveyId"
+        ]
+      }
+    },
+    {
+      "name": "delete_survey",
+      "description": "Delete a survey with all its elements.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "surveyId": {
+            "type": "string",
+            "description": "Survey id"
+          }
+        },
+        "required": [
+          "surveyId"
+        ]
+      }
+    },
+    {
+      "name": "duplicate_survey",
+      "description": "Duplicate a survey (elements and subtractions included).",
+      "input": {
+        "type": "object",
+        "properties": {
+          "surveyId": {
+            "type": "string",
+            "description": "Survey id"
+          }
+        },
+        "required": [
+          "surveyId"
+        ]
+      }
+    },
+    {
+      "name": "import_plan",
+      "description": "Import a plan: an image (png/jpg/gif/bmp/webp), a PDF (every chosen page becomes a plan) or a DXF. The plan is added to the project and, if the active survey has no background yet, set as its background. A new plan needs its scale (set_plan_scale / calibrate_plan) before drawing.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "fileName": {
+            "type": "string",
+            "description": "File name with extension, e.g. \"ground-floor.pdf\""
+          },
+          "dataBase64": {
+            "type": "string",
+            "description": "Base64 content of the file"
+          },
+          "pages": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "PDF only: 1-based pages to import (default: [1])."
+          }
+        },
+        "required": [
+          "fileName",
+          "dataBase64"
+        ]
+      }
+    },
+    {
+      "name": "set_plan_scale",
+      "description": "Set the scale of a plan directly (meters per plan unit).",
+      "input": {
+        "type": "object",
+        "properties": {
+          "planId": {
+            "type": "string",
+            "description": "Plan id"
+          },
+          "metersPerUnit": {
+            "type": "number",
+            "description": "Meters per plan unit (> 0)",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "planId",
+          "metersPerUnit"
+        ]
+      }
+    },
+    {
+      "name": "calibrate_plan",
+      "description": "Calibrate a plan like the Scale tool: a segment currently measures `measured` meters (as shown by the app at the current scale) and really is `realLength` meters long.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "planId": {
+            "type": "string",
+            "description": "Plan id"
+          },
+          "measured": {
+            "type": "number",
+            "description": "Current measured length in meters (> 0)"
+          },
+          "realLength": {
+            "type": "number",
+            "description": "Real length in meters (> 0)"
+          }
+        },
+        "required": [
+          "planId",
+          "measured",
+          "realLength"
+        ]
+      }
+    },
+    {
+      "name": "set_background",
+      "description": "Add a plan as a survey background, or change its opacity / visibility / horizontal offset on this survey (the plan itself does not move on other surveys), or remove it. Plans are never added to a survey automatically.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "surveyId": {
+            "type": "string",
+            "description": "Survey id. Defaults to the currently selected survey."
+          },
+          "planId": {
+            "type": "string",
+            "description": "Plan id"
+          },
+          "opacity": {
+            "type": "number",
+            "description": "0..1",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "visible": {
+            "type": "boolean",
+            "description": "Visibility"
+          },
+          "offset": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number",
+                "description": "Horizontal shift in meters (X)"
+              },
+              "y": {
+                "type": "number",
+                "description": "Horizontal shift in meters (Y)"
+              }
+            }
+          },
+          "remove": {
+            "type": "boolean",
+            "description": "true removes the background from the survey"
+          }
+        },
+        "required": [
+          "planId"
+        ]
+      }
+    },
+    {
+      "name": "rename_plan",
+      "description": "Rename a plan.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "planId": {
+            "type": "string",
+            "description": "Plan id"
+          },
+          "name": {
+            "type": "string",
+            "description": "New name"
+          }
+        },
+        "required": [
+          "planId",
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "set_plan_warp",
+      "description": "Image plans only: perspective and lens-distortion correction (the original image is kept). quad = the four image points (normalized 0..1 of the original image, y down, order: top-left, top-right, bottom-right, bottom-left) that become the corners of the corrected image; k1 = lens distortion (−0.6..0.6). reset=true removes the correction. If the corrected size changes, the plan has to be scaled again (calibrated becomes false).",
+      "input": {
+        "type": "object",
+        "properties": {
+          "planId": {
+            "type": "string",
+            "description": "Plan id"
+          },
+          "quad": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "description": "0..1 of the image width"
+                },
+                "y": {
+                  "type": "number",
+                  "description": "0..1 of the image height (down)"
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ]
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "Four corners (convex, in order)"
+          },
+          "k1": {
+            "type": "number",
+            "description": "Lens distortion coefficient (0 = none)",
+            "minimum": -0.6,
+            "maximum": 0.6
+          },
+          "reset": {
+            "type": "boolean",
+            "description": "true removes the correction"
+          }
+        },
+        "required": [
+          "planId"
+        ]
+      }
+    },
+    {
+      "name": "remove_plan",
+      "description": "Remove a plan from the project (and from every survey background).",
+      "input": {
+        "type": "object",
+        "properties": {
+          "planId": {
+            "type": "string",
+            "description": "Plan id"
+          }
+        },
+        "required": [
+          "planId"
+        ]
+      }
+    },
+    {
+      "name": "create_element",
+      "description": "Draw a new element in a survey (coordinates in meters in the survey world system; a plan background occupies the rectangle from (0,0) to (widthMeters, heightMeters), see list_plans). Returns the element with its quantities. Refused (plan_not_scaled) while a visible background plan of the survey has no scale.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "surveyId": {
+            "type": "string",
+            "description": "Survey id. Defaults to the currently selected survey."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "length",
+              "stripArea",
+              "area",
+              "volume",
+              "stripVolume"
+            ],
+            "description": "length = polyline length; stripArea = polyline + width → area; area = closed shape → area; volume = closed shape + height → volume; stripVolume = polyline + width + height → volume."
+          },
+          "vertices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "description": "X in meters"
+                },
+                "y": {
+                  "type": "number",
+                  "description": "Y in meters"
+                },
+                "bulge": {
+                  "type": "number",
+                  "description": "Arc bulge of the segment starting at this vertex (DXF convention: tan(angle/4), 0 = straight line, + = counter-clockwise)."
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ]
+            },
+            "description": "Reference-line vertices in meters (≥ 2; ≥ 3 for closed shapes)."
+          },
+          "subtractFrom": {
+            "type": "string",
+            "description": "Element id to subtract this element from (same dimension)"
+          },
+          "name": {
+            "type": "string",
+            "description": "Element name"
+          },
+          "color": {
+            "type": "string",
+            "description": "CSS color, e.g. \"#3366cc\""
+          },
+          "offset": {
+            "type": "number",
+            "description": "Distance of the real element from the reference line (m). Open: + left / − right of the drawing direction. Closed: + outwards / − inwards."
+          },
+          "width": {
+            "type": "number",
+            "description": "Width in meters (strip kinds)",
+            "minimum": 0
+          },
+          "height": {
+            "type": "number",
+            "description": "Height in meters (volume kinds)",
+            "minimum": 0
+          },
+          "slopeAngle": {
+            "type": "number",
+            "description": "Slope angle in degrees (−89..89). Invisible in 2D; the lowest point is at the survey height.",
+            "minimum": -89,
+            "maximum": 89
+          },
+          "slopeDir": {
+            "type": "number",
+            "description": "Slope direction of a closed shape in degrees (0 = +X, 90 = +Y)"
+          },
+          "elevation": {
+            "type": "number",
+            "description": "Extra height above the survey height (m)"
+          },
+          "note": {
+            "type": "string",
+            "description": "Free-text note. Empty string removes it."
+          }
+        },
+        "required": [
+          "kind",
+          "vertices"
+        ]
+      }
+    },
+    {
+      "name": "update_element",
+      "description": "Change the parameters and/or the vertices of an element.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "surveyId": {
+            "type": "string",
+            "description": "Survey id. Defaults to the currently selected survey."
+          },
+          "elementId": {
+            "type": "string",
+            "description": "Element id"
+          },
+          "vertices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "description": "X in meters"
+                },
+                "y": {
+                  "type": "number",
+                  "description": "Y in meters"
+                },
+                "bulge": {
+                  "type": "number",
+                  "description": "Arc bulge of the segment starting at this vertex (DXF convention: tan(angle/4), 0 = straight line, + = counter-clockwise)."
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ]
+            },
+            "description": "Reference-line vertices in meters (≥ 2; ≥ 3 for closed shapes)."
+          },
+          "name": {
+            "type": "string",
+            "description": "Element name"
+          },
+          "color": {
+            "type": "string",
+            "description": "CSS color, e.g. \"#3366cc\""
+          },
+          "offset": {
+            "type": "number",
+            "description": "Distance of the real element from the reference line (m). Open: + left / − right of the drawing direction. Closed: + outwards / − inwards."
+          },
+          "width": {
+            "type": "number",
+            "description": "Width in meters (strip kinds)",
+            "minimum": 0
+          },
+          "height": {
+            "type": "number",
+            "description": "Height in meters (volume kinds)",
+            "minimum": 0
+          },
+          "slopeAngle": {
+            "type": "number",
+            "description": "Slope angle in degrees (−89..89). Invisible in 2D; the lowest point is at the survey height.",
+            "minimum": -89,
+            "maximum": 89
+          },
+          "slopeDir": {
+            "type": "number",
+            "description": "Slope direction of a closed shape in degrees (0 = +X, 90 = +Y)"
+          },
+          "elevation": {
+            "type": "number",
+            "description": "Extra height above the survey height (m)"
+          },
+          "note": {
+            "type": "string",
+            "description": "Free-text note. Empty string removes it."
+          }
+        },
+        "required": [
+          "elementId"
+        ]
+      }
+    },
+    {
+      "name": "delete_element",
+      "description": "Delete an element (and the elements subtracted from it).",
+      "input": {
+        "type": "object",
+        "properties": {
+          "surveyId": {
+            "type": "string",
+            "description": "Survey id. Defaults to the currently selected survey."
+          },
+          "elementId": {
+            "type": "string",
+            "description": "Element id"
+          }
+        },
+        "required": [
+          "elementId"
+        ]
+      }
+    },
+    {
+      "name": "set_subtraction",
+      "description": "Make an element a subtraction from another element of the same dimension (parentId), or remove the subtraction (parentId = null).",
+      "input": {
+        "type": "object",
+        "properties": {
+          "surveyId": {
+            "type": "string",
+            "description": "Survey id. Defaults to the currently selected survey."
+          },
+          "elementId": {
+            "type": "string",
+            "description": "Element id"
+          },
+          "parentId": {
+            "type": "string",
+            "description": "Parent element id, or null / omitted to remove"
+          }
+        },
+        "required": [
+          "elementId"
+        ]
+      }
+    },
+    {
+      "name": "create_summarizer",
+      "description": "Create a summarizer (sums same-dimension elements, also across surveys). Returns its id.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name"
+          },
+          "dimension": {
+            "type": "string",
+            "enum": [
+              "length",
+              "area",
+              "volume"
+            ],
+            "description": "Dimension of the elements it accepts"
+          }
+        },
+        "required": [
+          "name",
+          "dimension"
+        ]
+      }
+    },
+    {
+      "name": "update_summarizer",
+      "description": "Rename a summarizer and/or add / remove items.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "summarizerId": {
+            "type": "string",
+            "description": "Summarizer id"
+          },
+          "name": {
+            "type": "string",
+            "description": "New name"
+          },
+          "addItems": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "surveyId": {
+                  "type": "string",
+                  "description": "Survey id"
+                },
+                "elementId": {
+                  "type": "string",
+                  "description": "Element id"
+                }
+              },
+              "required": [
+                "surveyId",
+                "elementId"
+              ]
+            },
+            "description": "Elements to add"
+          },
+          "removeItems": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "surveyId": {
+                  "type": "string",
+                  "description": "Survey id"
+                },
+                "elementId": {
+                  "type": "string",
+                  "description": "Element id"
+                }
+              },
+              "required": [
+                "surveyId",
+                "elementId"
+              ]
+            },
+            "description": "Elements to remove"
+          }
+        },
+        "required": [
+          "summarizerId"
+        ]
+      }
+    },
+    {
+      "name": "delete_summarizer",
+      "description": "Delete a summarizer.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "summarizerId": {
+            "type": "string",
+            "description": "Summarizer id"
+          }
+        },
+        "required": [
+          "summarizerId"
+        ]
+      }
+    },
+    {
+      "name": "select_element",
+      "description": "Select an element (opening its survey). With focus=true (default) both views center on it and zoom to fit.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "surveyId": {
+            "type": "string",
+            "description": "Survey id. Defaults to the currently selected survey."
+          },
+          "elementId": {
+            "type": "string",
+            "description": "Element id, or null to clear the selection"
+          },
+          "focus": {
+            "type": "boolean",
+            "description": "Zoom to the element (default true)"
+          }
+        }
+      }
+    },
+    {
+      "name": "set_view",
+      "description": "Change the UI: view mode, active tool, label / snap options, theme, language, display unit system (metric / imperial). All API inputs and outputs are always SI meters.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "viewMode": {
+            "type": "string",
+            "enum": [
+              "2d",
+              "split",
+              "3d"
+            ]
+          },
+          "tool": {
+            "type": "string",
+            "enum": [
+              "select",
+              "calibrate",
+              "length",
+              "stripArea",
+              "area",
+              "volume",
+              "stripVolume"
+            ],
+            "description": "Active tool (kind names are the drawing tools)"
+          },
+          "segMode": {
+            "type": "string",
+            "enum": [
+              "line",
+              "arc"
+            ]
+          },
+          "showLabels": {
+            "type": "boolean",
+            "description": "Quantity labels"
+          },
+          "showPlanPoints": {
+            "type": "boolean",
+            "description": "Show snap points extracted from the plan"
+          },
+          "showSummarizerTags": {
+            "type": "boolean",
+            "description": "Show summarizer names on the labels"
+          },
+          "snap": {
+            "type": "boolean",
+            "description": "Snap on/off"
+          },
+          "showCut": {
+            "type": "boolean",
+            "description": "Geometric net mode: show the cut solids in 3D"
+          },
+          "showSubtractors": {
+            "type": "boolean",
+            "description": "Geometric net mode: show the subtracted solids in 3D"
+          },
+          "showRegions": {
+            "type": "boolean",
+            "description": "Geometric net mode: show the problem regions (outside / overlapping subtractions)"
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "light",
+              "dark"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "hu",
+              "en",
+              "de"
+            ]
+          },
+          "unitSystem": {
+            "type": "string",
+            "enum": [
+              "metric",
+              "imperial"
+            ],
+            "description": "Display unit system of the UI and reports. API values stay in SI (meters, m², m³) regardless of this."
+          },
+          "lengthFormat": {
+            "type": "string",
+            "enum": [
+              "ftin",
+              "ftindec",
+              "ft",
+              "in",
+              "yd"
+            ],
+            "description": "Imperial length display: ftin = 10'-9 3/4\", ftindec = 10' 9.75\", ft = 10.8125 ft, in = 129.75 in, yd = 3.604 yd"
+          },
+          "fractionDenominator": {
+            "type": "number",
+            "enum": [
+              2,
+              4,
+              8,
+              16,
+              32,
+              64
+            ],
+            "description": "Smallest inch fraction for ftin (1/16 by default)"
+          },
+          "areaVolumeUnit": {
+            "type": "string",
+            "enum": [
+              "ft",
+              "yd"
+            ],
+            "description": "Imperial area / volume unit (ft², ft³ or yd², yd³)"
+          }
+        }
+      }
+    },
+    {
+      "name": "set_draw_defaults",
+      "description": "Default parameters of newly drawn elements (in the UI and in create_element when a value is not given): width, height, offset (m), slope angle and slope direction (degrees).",
+      "input": {
+        "type": "object",
+        "properties": {
+          "width": {
+            "type": "number",
+            "description": "m",
+            "minimum": 0
+          },
+          "height": {
+            "type": "number",
+            "description": "m",
+            "minimum": 0
+          },
+          "offset": {
+            "type": "number",
+            "description": "m"
+          },
+          "slopeAngle": {
+            "type": "number",
+            "description": "degrees",
+            "minimum": -89,
+            "maximum": 89
+          },
+          "slopeDir": {
+            "type": "number",
+            "description": "degrees"
+          }
+        }
+      }
+    },
+    {
+      "name": "fit_view",
+      "description": "Fit the 2D and 3D views to the content.",
+      "input": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "undo",
+      "description": "Undo the last change.",
+      "input": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "redo",
+      "description": "Redo the last undone change.",
+      "input": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "screenshot",
+      "description": "Capture the 2D or 3D canvas as a PNG image (labels and UI panels are not included). The view must be visible (set_view viewMode).",
+      "readOnly": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "string",
+            "enum": [
+              "2d",
+              "3d"
+            ],
+            "description": "Which canvas (default 2d)"
+          }
+        }
+      }
+    },
+    {
+      "name": "export_bridge",
+      "description": "The bridge program this app version ships (REST + MCP server, Node.js 18+, no dependencies) as a zip file, base64-encoded; the same as the Download bridge button of the API dialog.",
+      "readOnly": true,
+      "input": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "batch",
+      "description": "Run several commands in order in one round trip. Stops at the first error. Returns one result per command.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "commands": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "cmd": {
+                  "type": "string",
+                  "description": "Command name"
+                },
+                "args": {
+                  "type": "object",
+                  "description": "Arguments of the command"
+                }
+              },
+              "required": [
+                "cmd"
+              ]
+            },
+            "description": "Commands to run"
+          }
+        },
+        "required": [
+          "commands"
+        ]
+      }
+    }
+  ]
+}

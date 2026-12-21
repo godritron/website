@@ -1,0 +1,10 @@
+{
+  "name": "takepro3d-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local bridge for the TakePro3D app (web / Electron): REST API + MCP server",
+  "type": "module",
+  "bin": { "takepro3d-bridge": "cli.mjs", "takepro3d-mcp": "mcp-stdio.mjs" },
+  "scripts": { "start": "node cli.mjs", "mcp": "node mcp-stdio.mjs" },
+  "engines": { "node": ">=18" }
+}

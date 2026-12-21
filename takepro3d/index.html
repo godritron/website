@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TakePro3D – quantity take-off from images, PDF and DXF plans</title>
+<meta name="title-en" content="TakePro3D – quantity take-off from images, PDF and DXF plans">
+<meta name="title-hu" content="TakePro3D – mennyiségfelmérés kép, PDF és DXF tervekről">
+<meta name="description" content="TakePro3D: measure lengths, areas and volumes on image, PDF and DXF plans, see them in 3D, sum them across surveys and export to IFC4, XLSX and HTML. Runs in the browser, controllable by AI over MCP.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="30" height="30">Godritron</a>
+  <nav class="links">
+    <a href="#features"><span data-l="en">Features</span><span data-l="hu">Funkciók</span></a>
+    <a href="#outputs"><span data-l="en">Outputs</span><span data-l="hu">Kimenetek</span></a>
+    <a href="#ai"><span data-l="en">AI control</span><span data-l="hu">AI-vezérlés</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Nyelv"><button data-set="en" aria-pressed="true">EN</button><button data-set="hu" aria-pressed="false">HU</button></div>
+</div></header>
+
+<main>
+  <div class="wrap hero">
+    <span class="tag">TakePro3D</span>
+    <h1>
+      <span data-l="en">Quantity take-off on your plans, checked in 3D</span>
+      <span data-l="hu">Mennyiségfelmérés a terveiden, 3D-ben ellenőrizve</span>
+    </h1>
+    <p class="lead" data-l="en">Load an image, a PDF or a DXF, set its scale, and draw over it: TakePro3D measures lengths, areas and volumes as you go, shows them in 3D, and adds them up for the bill of quantities. Nothing to install, and your plans never leave your computer.</p>
+    <p class="lead" data-l="hu">Tölts be egy képet, PDF-et vagy DXF-et, add meg a méretarányát, és rajzolj rá: a TakePro3D rajzolás közben méri a hosszakat, felületeket és térfogatokat, megmutatja őket 3D-ben, és összegzi őket a költségvetéshez. Nem kell telepíteni, és a terveid nem hagyják el a gépedet.</p>
+    <div class="actions">
+      <a class="btn" href="app/"><span data-l="en">Open TakePro3D</span><span data-l="hu">TakePro3D megnyitása</span> →</a>
+      <a class="btn ghost" href="#features"><span data-l="en">See what it does</span><span data-l="hu">Mit tud?</span></a>
+    </div>
+    <div class="shot" style="margin-top:40px">
+      <img data-l="en" src="img/en-split.jpg" alt="A floor plan with measured walls and floors, and its 3D view" width="1600" height="900">
+      <img data-l="hu" src="img/hu-split.jpg" alt="Egy alaprajz felmért falakkal és padlókkal, és a 3D nézete" width="1600" height="900">
+    </div>
+  </div>
+
+  <section id="features" class="wrap">
+    <div class="feature">
+      <div class="txt">
+        <span class="tag"><span data-l="en">Measure</span><span data-l="hu">Mérés</span></span>
+        <h2><span data-l="en">Five tools for every quantity</span><span data-l="hu">Öt eszköz minden mennyiséghez</span></h2>
+        <ul data-l="en">
+          <li>Length, strip area, area, volume, and wall / strip volume, with straight and curved segments</li>
+          <li>Offset from the reference line, slope, and subtraction: windows out of walls, openings out of slabs</li>
+          <li>Snaps to the points and lines of DXF and PDF plans; scale by a known length</li>
+        </ul>
+        <ul data-l="hu">
+          <li>Hossz, sáv felület, felület, térfogat, valamint fal / sáv térfogat, egyenes és íves szakaszokkal</li>
+          <li>Eltolás a referenciavonaltól, dőlésszög és kivonás: ablakok a falakból, áttörések a födémekből</li>
+          <li>Illesztés a DXF és PDF tervek pontjaira és vonalaira; méretarány egy ismert hosszból</li>
+        </ul>
+      </div>
+      <div class="shot">
+        <img data-l="en" src="img/en-2d.jpg" alt="Measuring on a DXF floor plan" loading="lazy" width="1600" height="900">
+        <img data-l="hu" src="img/hu-2d.jpg" alt="Mérés egy DXF alaprajzon" loading="lazy" width="1600" height="900">
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="txt">
+        <span class="tag">3D</span>
+        <h2><span data-l="en">See what you measured</span><span data-l="hu">Lásd, amit felmértél</span></h2>
+        <ul data-l="en">
+          <li>Every element in 3D on top of its survey's height</li>
+          <li>Net quantities two ways: arithmetic (gross minus the subtractions, as in a spreadsheet) or geometric, cutting the true solids</li>
+          <li>Warnings where a subtraction sticks out of its element or two overlap</li>
+        </ul>
+        <ul data-l="hu">
+          <li>Minden elem 3D-ben, a felmérés magasságán</li>
+          <li>Nettó mennyiség kétféleképpen: számtani (bruttó mínusz a kivonások, mint egy táblázatban) vagy geometriai, a valódi testek kivágásával</li>
+          <li>Figyelmeztetés, ha egy kivonás kilóg az eleméből, vagy kettő átfedi egymást</li>
+        </ul>
+      </div>
+      <div class="shot">
+        <img data-l="en" src="img/en-3d.jpg" alt="The measured walls in 3D, with the windows cut out" loading="lazy" width="1600" height="900">
+        <img data-l="hu" src="img/hu-3d.jpg" alt="A felmért falak 3D-ben, kivágott ablakokkal" loading="lazy" width="1600" height="900">
+      </div>
+    </div>
+
+    <div class="grid g3">
+      <div class="card"><h3><span data-l="en">Any plan</span><span data-l="hu">Bármilyen terv</span></h3>
+        <p data-l="en">Images (PNG, JPG, WebP…), multi-page PDFs and DXF drawings. Photos of plans can be straightened with a four-corner perspective and lens correction.</p>
+        <p data-l="hu">Képek (PNG, JPG, WebP…), többoldalas PDF-ek és DXF-rajzok. A lefotózott tervek négy sarokpontos perspektíva- és lencsekorrekcióval kiegyenesíthetők.</p></div>
+      <div class="card"><h3><span data-l="en">Surveys and summaries</span><span data-l="hu">Felmérések és összegzők</span></h3>
+        <p data-l="en">One survey per floor or trade, each with its own height and background plans; summarizers add up elements of the same kind across surveys.</p>
+        <p data-l="hu">Szintenként vagy szakáganként egy-egy felmérés, saját magassággal és háttérrel; az összegzők a felmérésekben szereplő azonos típusú elemeket adják össze.</p></div>
+      <div class="card"><h3><span data-l="en">Metric or imperial</span><span data-l="hu">Metrikus vagy angolszász</span></h3>
+        <p data-l="en">Show metres or feet and inches (with fractions); files, IFC and the API always store SI units. English, Hungarian and German interface.</p>
+        <p data-l="hu">Méter vagy láb és hüvelyk (törtekkel) a kijelzőn; a fájl, az IFC és az API mindig SI-ben tárol. Angol, magyar és német felület.</p></div>
+    </div>
+  </section>
+
+  <section id="outputs" class="wrap">
+    <span class="tag"><span data-l="en">Outputs</span><span data-l="hu">Kimenetek</span></span>
+    <h2><span data-l="en">Take the quantities where you need them</span><span data-l="hu">Vidd a mennyiségeket oda, ahol kellenek</span></h2>
+    <div class="grid g3" style="margin-top:20px">
+      <div class="card"><h3>IFC4</h3>
+        <p data-l="en">Every survey as a storey, every element with its quantities, ready for BIM programs.</p>
+        <p data-l="hu">Minden felmérés egy szint, minden elem a mennyiségeivel, BIM-programokhoz.</p></div>
+      <div class="card"><h3>XLSX</h3>
+        <p data-l="en">A spreadsheet with live formulas for the net values, for the bill of quantities.</p>
+        <p data-l="hu">Táblázat élő képletekkel a nettó értékekhez, a költségvetéshez.</p></div>
+      <div class="card"><h3>HTML / .tp3d</h3>
+        <p data-l="en">A printable report, and the project file with the plans inside it.</p>
+        <p data-l="hu">Nyomtatható kimutatás, és a projektfájl a tervekkel együtt.</p></div>
+    </div>
+  </section>
+
+  <section id="ai" class="wrap">
+    <div class="feature" style="margin:0">
+      <div class="txt">
+        <span class="tag"><span data-l="en">AI control</span><span data-l="hu">AI-vezérlés</span></span>
+        <h2><span data-l="en">Let an AI assistant do the counting</span><span data-l="hu">Számoljon helyetted egy AI-asszisztens</span></h2>
+        <p data-l="en">Every function of TakePro3D is available over a local REST API and the Model Context Protocol (MCP). Download the bridge from the app's API window, start it with Node.js, and AI clients such as Claude can import plans, read their geometry, draw and change elements, and export the results. The bridge listens only on your own computer and asks for its key.</p>
+        <p data-l="hu">A TakePro3D minden funkciója elérhető helyi REST-API-n és a Model Context Protocolon (MCP) keresztül. Töltsd le a hidat az app API-ablakából, indítsd el Node.js-szel, és az AI-kliensek (például a Claude) terveket tölthetnek be, kiolvashatják a geometriájukat, elemeket rajzolhatnak és módosíthatnak, és exportálhatják az eredményt. A híd csak a saját gépeden hallgat, és kulcsot kér.</p>
+      </div>
+      <div class="card">
+        <pre style="margin:0;white-space:pre-wrap;font:14px/1.5 ui-monospace,Consolas,monospace">npm install
+node cli.mjs
+
+claude mcp add takepro3d -- node mcp-stdio.mjs</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="text-align:center">
+    <h2><span data-l="en">Try it now</span><span data-l="hu">Próbáld ki most</span></h2>
+    <div class="actions" style="justify-content:center"><a class="btn" href="app/"><span data-l="en">Open TakePro3D</span><span data-l="hu">TakePro3D megnyitása</span> →</a></div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="y">2026</span> Godritron · <a href="../">godritron.com</a> · <span data-l="en">Szeged, Hungary</span><span data-l="hu">Szeged, Magyarország</span> · <a href="mailto:godritron+info@gmail.com">godritron+info@gmail.com</a></div></footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
