@@ -1,0 +1,10 @@
+# godritron.com
+User-agent: *
+Allow: /
+# the embedded diagram is part of the BIM Draw page
+Disallow: /bim-draw/diagram.html
+# the assets of the web apps (the apps themselves stay reachable)
+Disallow: /bim-draw/app/assets/
+Disallow: /takepro3d/app/assets/
+
+Sitemap: https://godritron.com/sitemap.xml

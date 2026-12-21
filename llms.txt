@@ -1,0 +1,18 @@
+# Godritron
+
+> Godritron makes design programs that run in the browser and on the desktop. The projects stay on the user's computer. Both programs can be controlled by AI assistants through a local bridge program (MCP and a REST API).
+
+## Programs
+
+- [BIM Draw](https://godritron.com/bim-draw/): BIM Draw: plans, sections, elevations, 3D, sheets, schedules, cost and thermal checks in the browser, with four plug-in editors (Parametric 3D, Carpenter, Mesh modeler, 2D CAD) and AI control over MCP. Open it: https://godritron.com/bim-draw/app/
+- [TakePro3D](https://godritron.com/takepro3d/): TakePro3D: measure lengths, areas and volumes on image, PDF and DXF plans, see them in 3D, sum them across surveys and export to IFC4, XLSX and HTML. Runs in the browser, controllable by AI over MCP. Open it: https://godritron.com/takepro3d/app/
+
+## AI control
+
+- BIM Draw: download the bridge in the app (settings → remote control), `npm install`, `node bridge.mjs serve`; MCP: `claude mcp add bim-draw -- node bridge.mjs mcp`. Details: https://godritron.com/bim-draw/#ai
+- TakePro3D: download the bridge in the app (API window), `npm install`, `node cli.mjs`; MCP: `claude mcp add takepro3d -- node mcp-stdio.mjs`. Details: https://godritron.com/takepro3d/#ai
+
+## Contact
+
+- Szeged, Hungary · godritron+info@gmail.com
+- Hungarian pages: add ?lang=hu to any address.

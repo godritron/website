@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://godritron.com/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://godritron.com/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://godritron.com/?lang=hu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://godritron.com/"/>
+    <image:image><image:loc>https://godritron.com/assets/og-godritron.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://godritron.com/?lang=hu</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://godritron.com/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://godritron.com/?lang=hu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://godritron.com/"/>
+    <image:image><image:loc>https://godritron.com/assets/og-godritron.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://godritron.com/bim-draw/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://godritron.com/bim-draw/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://godritron.com/bim-draw/?lang=hu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://godritron.com/bim-draw/"/>
+    <image:image><image:loc>https://godritron.com/assets/og-bim-draw.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://godritron.com/bim-draw/?lang=hu</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://godritron.com/bim-draw/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://godritron.com/bim-draw/?lang=hu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://godritron.com/bim-draw/"/>
+    <image:image><image:loc>https://godritron.com/assets/og-bim-draw.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://godritron.com/takepro3d/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://godritron.com/takepro3d/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://godritron.com/takepro3d/?lang=hu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://godritron.com/takepro3d/"/>
+    <image:image><image:loc>https://godritron.com/assets/og-takepro3d.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://godritron.com/takepro3d/?lang=hu</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://godritron.com/takepro3d/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://godritron.com/takepro3d/?lang=hu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://godritron.com/takepro3d/"/>
+    <image:image><image:loc>https://godritron.com/assets/og-takepro3d.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://godritron.com/bim-draw/app/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://godritron.com/takepro3d/app/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.6</priority>
+  </url>
+</urlset>
