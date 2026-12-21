@@ -64,3 +64,5 @@ svg.flow{display:block;width:100%;min-width:760px;height:auto}
 .card.step pre{margin:10px 0 0;padding:8px 10px;background:var(--bg);border-radius:8px;font:12.5px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 ul.can{color:var(--mu);columns:2;column-gap:36px;padding-left:20px}ul.can li{margin:4px 0;break-inside:avoid}
 @media(max-width:860px){.g4{grid-template-columns:1fr 1fr}ul.can{columns:1}}
+.keyhelp{margin:14px 0 0;font-size:14px;color:var(--muted)}
+.keyhelp code{font:12.5px ui-monospace,Consolas,monospace;background:var(--bg);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
