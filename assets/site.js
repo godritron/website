@@ -33,6 +33,6 @@
   }
   // the embedded diagram tells its height
   window.addEventListener('message', function (e) {
-    if (e.data && typeof e.data.diagramHeight === 'number') document.querySelectorAll('iframe.diagram').forEach(function (f) { if (f.contentWindow === e.source) f.style.height = (e.data.diagramHeight + 4) + 'px'; });
+    if (e.data && typeof e.data.diagramHeight === 'number') document.querySelectorAll('iframe.diagram').forEach(function (f) { if (f.contentWindow === e.source) f.style.height = Math.max(200, Math.min(4000, e.data.diagramHeight)) + 'px'; });
   });
 })();

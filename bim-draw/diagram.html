@@ -43,7 +43,12 @@ svg text{fill:var(--fg);font-size:13px}svg .b{font-weight:600;font-size:14px}svg
     });
   });
   // the landing page sizes its iframe to the content; it can also switch the language without a reload
-  function tell() { if (parent !== window) parent.postMessage({ diagramHeight: document.documentElement.scrollHeight }, '*'); }
+  // (the height of the content, not the scroll height: that is at least the frame's own height, and the frame would grow with every message)
+  var told = 0;
+  function tell() {
+    var h = Math.ceil(document.body.getBoundingClientRect().height);
+    if (parent !== window && h !== told) { told = h; parent.postMessage({ diagramHeight: h }, '*'); }
+  }
   window.addEventListener('message', function (e) { if (e.data && (e.data.lang === 'hu' || e.data.lang === 'en')) { document.documentElement.lang = e.data.lang; tell(); } });
   window.addEventListener('load', tell);
   window.addEventListener('resize', tell);
