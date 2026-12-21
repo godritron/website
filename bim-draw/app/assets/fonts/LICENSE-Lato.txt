@@ -1,0 +1,11 @@
+Lato (Lato-Regular.ttf, Lato-Bold.ttf), version 2.015
+
+Copyright (c) 2011-2015 by tyPoland Lukasz Dziedzic (http://www.typoland.com/) with Reserved Font Name "Lato".
+Licensed under the SIL Open Font License, Version 1.1 (http://scripts.sil.org/OFL).
+
+The fonts are included unmodified. The program embeds subsets of them in the PDF files it writes (Drawing > Export PDF), so that
+letters outside the Latin-1 set (for example the Hungarian o and u with double acute) print correctly.
+
+The full text of the SIL Open Font License 1.1 is available at http://scripts.sil.org/OFL and in the FAQ at
+http://scripts.sil.org/OFL-FAQ_web. (The license text itself is not reproduced in this file: add it when you redistribute the
+program if your process requires a copy of the license to accompany the fonts.)

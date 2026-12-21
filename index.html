@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Godritron – design software for building and making</title>
+<meta name="title-en" content="Godritron – design software for building and making">
+<meta name="title-hu" content="Godritron – tervezőprogramok építéshez és alkotáshoz">
+<meta name="description" content="Godritron makes design programs that run in the browser and on the desktop: BIM Draw, the building information modeler with its plug-in editors.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="30" height="30">Godritron</a>
+  <nav class="links">
+    <a href="#products"><span data-l="en">Products</span><span data-l="hu">Termékek</span></a>
+    <a href="#about"><span data-l="en">About</span><span data-l="hu">Rólunk</span></a>
+    <a href="#contact"><span data-l="en">Contact</span><span data-l="hu">Elérhetőség</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Nyelv"><button data-set="en" aria-pressed="true">EN</button><button data-set="hu" aria-pressed="false">HU</button></div>
+</div></header>
+
+<main>
+  <div class="wrap hero">
+    <h1>
+      <span data-l="en">Design software for building and making</span>
+      <span data-l="hu">Tervezőprogramok építéshez és alkotáshoz</span>
+    </h1>
+    <p class="lead">
+      <span data-l="en">Godritron makes design tools that run in the browser and on the desktop, keep your work on your own computer, and can be driven by AI assistants.</span>
+      <span data-l="hu">A Godritron tervezőprogramokat készít, amelyek böngészőben és asztali alkalmazásként is futnak, a munkádat a saját gépeden tartják, és AI-asszisztensek is vezérelhetik őket.</span>
+    </p>
+  </div>
+
+  <section id="products" class="wrap" style="padding-top:8px">
+    <h2><span data-l="en">Products</span><span data-l="hu">Termékek</span></h2>
+    <div class="tiles">
+      <a class="tile" href="bim-draw/">
+        <img data-l="en" src="bim-draw/img/en-main.jpg" alt="BIM Draw: the plan and the 3D view of a house" loading="lazy">
+        <img data-l="hu" src="bim-draw/img/hu-main.jpg" alt="BIM Draw: egy ház alaprajza és 3D nézete" loading="lazy">
+        <div class="b">
+          <h3>BIM Draw</h3>
+          <p data-l="en">Building information modeling in the browser: plans, sections, 3D, sheets, schedules and thermal checks, with four plug-in editors.</p>
+          <p data-l="hu">Épületinformációs modellezés a böngészőben: alaprajzok, metszetek, 3D, tervlapok, kimutatások és hőtechnika, négy beépülő szerkesztővel.</p>
+          <span class="more"><span data-l="en">Learn more →</span><span data-l="hu">Részletek →</span></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="about" class="wrap">
+    <h2><span data-l="en">About</span><span data-l="hu">Rólunk</span></h2>
+    <p class="lead" data-l="en">Our programs share one foundation: the same undo, units, drawing aids, solid kernels and file formats run in every editor, so a model moves between them without conversion.</p>
+    <p class="lead" data-l="hu">A programjaink közös alapra épülnek: ugyanaz a visszavonás, mértékegység-kezelés, rajzsegéd, testmodellező mag és fájlformátum fut minden szerkesztőben, így a modell átalakítás nélkül megy át egyikből a másikba.</p>
+  </section>
+
+  <section id="contact" class="wrap">
+    <h2><span data-l="en">Contact</span><span data-l="hu">Elérhetőség</span></h2>
+    <div class="card" style="max-width:520px">
+      <dl class="contact">
+        <dt><span data-l="en">Website</span><span data-l="hu">Weboldal</span></dt><dd><a href="https://godritron.com">https://godritron.com</a></dd>
+        <dt><span data-l="en">Address</span><span data-l="hu">Cím</span></dt><dd><span data-l="en">Szeged, Hungary</span><span data-l="hu">Szeged, Magyarország</span></dd>
+        <dt>Email</dt><dd><a href="mailto:godritron+info@gmail.com">godritron+info@gmail.com</a></dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="y">2026</span> Godritron · <span data-l="en">Szeged, Hungary</span><span data-l="hu">Szeged, Magyarország</span> · <a href="mailto:godritron+info@gmail.com">godritron+info@gmail.com</a></div></footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

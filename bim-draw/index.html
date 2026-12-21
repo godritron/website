@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIM Draw – building information modeling in the browser</title>
+<meta name="title-en" content="BIM Draw – building information modeling in the browser">
+<meta name="title-hu" content="BIM Draw – épületinformációs modellezés a böngészőben">
+<meta name="description" content="BIM Draw: plans, sections, elevations, 3D, sheets, schedules, cost and thermal checks in the browser, with four plug-in editors (Parametric 3D, Carpenter, Mesh modeler, 2D CAD) and AI control over MCP.">
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="30" height="30">Godritron</a>
+  <nav class="links">
+    <a href="#features"><span data-l="en">Features</span><span data-l="hu">Funkciók</span></a>
+    <a href="#modules"><span data-l="en">Plug-in editors</span><span data-l="hu">Beépülő szerkesztők</span></a>
+    <a href="#ai"><span data-l="en">AI control</span><span data-l="hu">AI-vezérlés</span></a>
+    <a href="#architecture"><span data-l="en">What builds on what</span><span data-l="hu">Ki mire épül</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Nyelv"><button data-set="en" aria-pressed="true">EN</button><button data-set="hu" aria-pressed="false">HU</button></div>
+</div></header>
+
+<main>
+  <div class="wrap hero">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px"><img src="img/icon.png" alt="" width="56" height="56" style="border-radius:12px"><span class="tag" style="margin:0">BIM Draw</span></div>
+    <h1>
+      <span data-l="en">Building information modeling, right in the browser</span>
+      <span data-l="hu">Épületinformációs modellezés, közvetlenül a böngészőben</span>
+    </h1>
+    <p class="lead" data-l="en">Draw walls, slabs, roofs and stairs once: BIM Draw gives you the plans, sections, elevations, 3D views, sheets, schedules, cost estimate and thermal checks from the same model. Nothing to install, and your project stays on your computer.</p>
+    <p class="lead" data-l="hu">Rajzold meg egyszer a falakat, födémeket, tetőket és lépcsőket: a BIM Draw ugyanabból a modellből adja az alaprajzokat, metszeteket, homlokzatokat, 3D nézeteket, tervlapokat, kimutatásokat, költségbecslést és hőtechnikai vizsgálatot. Nem kell telepíteni, és a projekted a saját gépeden marad.</p>
+    <div class="actions">
+      <a class="btn" href="app/"><span data-l="en">Open BIM Draw</span><span data-l="hu">BIM Draw megnyitása</span> →</a>
+      <a class="btn ghost" href="#features"><span data-l="en">See what it does</span><span data-l="hu">Mit tud?</span></a>
+    </div>
+    <div class="shot" style="margin-top:40px">
+      <img data-l="en" src="img/en-main.jpg" alt="The plan and the 3D view of the sample house in BIM Draw" width="1600" height="900">
+      <img data-l="hu" src="img/hu-main.jpg" alt="A mintaház alaprajza és 3D nézete a BIM Draw-ban" width="1600" height="900">
+    </div>
+  </div>
+
+  <section id="features" class="wrap">
+    <div class="feature">
+      <div class="txt">
+        <span class="tag"><span data-l="en">One model</span><span data-l="hu">Egy modell</span></span>
+        <h2><span data-l="en">Plans, sections and 3D that always agree</span><span data-l="hu">Alaprajz, metszet és 3D, amelyek mindig egyeznek</span></h2>
+        <ul data-l="en">
+          <li>Multi-layer walls (straight, curved, sloped, tapered), slabs, roofs, stairs, columns, beams, doors and windows</li>
+          <li>Sections and elevations drawn from the 3D solids, with dimensions, levels and annotations</li>
+          <li>Terrain shaped around the building with solid operations</li>
+        </ul>
+        <ul data-l="hu">
+          <li>Többrétegű falak (egyenes, íves, ferde, változó vastagságú), födémek, tetők, lépcsők, oszlopok, gerendák, ajtók és ablakok</li>
+          <li>A 3D testekből rajzolt metszetek és homlokzatok, méretezéssel, szintekkel és feliratokkal</li>
+          <li>Szilárdtest-műveletekkel az épület köré formált terep</li>
+        </ul>
+      </div>
+      <div class="shot">
+        <img data-l="en" src="img/en-section.jpg" alt="Plan and section A-A" loading="lazy" width="1600" height="900">
+        <img data-l="hu" src="img/hu-section.jpg" alt="Alaprajz és az A-A metszet" loading="lazy" width="1600" height="900">
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="txt">
+        <span class="tag"><span data-l="en">Building physics</span><span data-l="hu">Épületfizika</span></span>
+        <h2><span data-l="en">Thermal checks on the real geometry</span><span data-l="hu">Hőtechnika a valódi geometrián</span></h2>
+        <ul data-l="en">
+          <li>Thermal camera view: interior surface temperatures and thermal bridges</li>
+          <li>U-values of the layered assemblies, ground contact taken from the terrain</li>
+          <li>Monthly condensation check (Glaser method, EN ISO 13788)</li>
+        </ul>
+        <ul data-l="hu">
+          <li>Hőkamera-nézet: belső felületi hőmérsékletek és hőhidak</li>
+          <li>A rétegrendek U-értékei, a talajjal érintkező részek a terepből</li>
+          <li>Havi páralecsapódás-vizsgálat (Glaser-módszer, EN ISO 13788)</li>
+        </ul>
+      </div>
+      <div class="shot">
+        <img data-l="en" src="img/en-thermal.jpg" alt="Thermal camera view of the house" loading="lazy" width="1600" height="900">
+        <img data-l="hu" src="img/hu-thermal.jpg" alt="A ház hőkamera-nézete" loading="lazy" width="1600" height="900">
+      </div>
+    </div>
+
+    <div class="grid g3">
+      <div class="card"><h3><span data-l="en">Sheets and printing</span><span data-l="hu">Tervlapok és nyomtatás</span></h3>
+        <p data-l="en">Put plans, sections, elevations and 3D views on sheets with a title block; print to PDF or export SVG and DXF.</p>
+        <p data-l="hu">Alaprajzok, metszetek, homlokzatok és 3D nézetek tervlapon, szövegmezővel; nyomtatás PDF-be, SVG és DXF export.</p></div>
+      <div class="card"><h3><span data-l="en">Schedules and cost</span><span data-l="hu">Kimutatások és költség</span></h3>
+        <p data-l="en">Rooms, doors and windows, materials, steel sections and quantities straight from the model, with a cost estimate.</p>
+        <p data-l="hu">Helyiségek, nyílászárók, anyagok, acélszelvények és mennyiségek közvetlenül a modellből, költségbecsléssel.</p></div>
+      <div class="card"><h3><span data-l="en">IFC in and out</span><span data-l="hu">IFC be és ki</span></h3>
+        <p data-l="en">Exchange models with other BIM programs through IFC.</p>
+        <p data-l="hu">Modellcsere más BIM-programokkal IFC-n keresztül.</p></div>
+      <div class="card"><h3><span data-l="en">Solid operations</span><span data-l="hu">Szilárdtest-műveletek</span></h3>
+        <p data-l="en">Subtract, intersect and add elements, with exact (OpenCascade) and mesh (Manifold) kernels.</p>
+        <p data-l="hu">Elemek kivonása, metszése és egyesítése, pontos (OpenCascade) és hálós (Manifold) maggal.</p></div>
+      <div class="card"><h3><span data-l="en">Browser or desktop</span><span data-l="hu">Böngésző vagy asztali gép</span></h3>
+        <p data-l="en">Runs in any modern browser, and as a Windows desktop app (installer or portable). No account, no upload.</p>
+        <p data-l="hu">Bármely modern böngészőben fut, és Windows asztali alkalmazásként is (telepítő vagy hordozható). Nincs fiók, nincs feltöltés.</p></div>
+      <div class="card"><h3><span data-l="en">English and Hungarian</span><span data-l="hu">Angol és magyar</span></h3>
+        <p data-l="en">The whole interface and the built-in help in both languages, switchable at any time.</p>
+        <p data-l="hu">A teljes felület és a beépített súgó mindkét nyelven, bármikor átváltható.</p></div>
+    </div>
+  </section>
+
+  <section id="modules" class="wrap">
+    <span class="tag"><span data-l="en">Plug-in editors</span><span data-l="hu">Beépülő szerkesztők</span></span>
+    <h2><span data-l="en">Four editors built in, one model</span><span data-l="hu">Négy beépített szerkesztő, egy modell</span></h2>
+    <p class="lead" data-l="en">When a building element is more than walls and slabs, open it in a specialised editor. What you make there is placed back in the BIM model, with its materials, and appears in every view and schedule.</p>
+    <p class="lead" data-l="hu">Ha egy elem több, mint fal és födém, nyisd meg egy szakosított szerkesztőben. Amit ott készítesz, az anyagaival együtt visszakerül a BIM-modellbe, és minden nézetben és kimutatásban megjelenik.</p>
+    <div class="grid g2" style="margin-top:28px">
+      <div class="card" style="padding:0;overflow:hidden">
+        <img data-l="en" src="img/en-p3d.jpg" alt="Parametric 3D editing a wooden chair" loading="lazy" width="1600" height="900">
+        <img data-l="hu" src="img/hu-p3d.jpg" alt="Egy faszék a Parametric 3D-ben" loading="lazy" width="1600" height="900">
+        <div style="padding:18px 20px"><h3>Parametric 3D</h3>
+          <p data-l="en">Feature-based solid modeling: sketches, extrude, revolve, sweep, loft, holes, sheet metal and assemblies, with parameters you can change later.</p>
+          <p data-l="hu">Jellemző-alapú testmodellezés: vázlatok, kihúzás, forgatás, söprés, átmenet, furatok, lemezalkatrészek és összeállítások, utólag módosítható paraméterekkel.</p></div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <img data-l="en" src="img/en-carp.jpg" alt="The Carpenter editor with a pergola" loading="lazy" width="1600" height="900">
+        <img data-l="hu" src="img/hu-carp.jpg" alt="Egy pergola az Ácsműhelyben" loading="lazy" width="1600" height="900">
+        <div style="padding:18px 20px"><h3><span data-l="en">Carpenter</span><span data-l="hu">Ácsműhely</span></h3>
+          <p data-l="en">Timber structures: members, joints, grids and generators, with plan, section and perspective views, cutting lists and drawings.</p>
+          <p data-l="hu">Faszerkezetek: rudak, kötések, rácsok és generátorok, alaprajzi, metszeti és perspektív nézettel, szabásjegyzékkel és rajzokkal.</p></div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <img data-l="en" src="img/en-mesh.jpg" alt="A tree in the Mesh modeler" loading="lazy" width="1600" height="900">
+        <img data-l="hu" src="img/hu-mesh.jpg" alt="Egy fa a Hálómodellezőben" loading="lazy" width="1600" height="900">
+        <div style="padding:18px 20px"><h3><span data-l="en">Mesh modeler</span><span data-l="hu">Hálómodellező</span></h3>
+          <p data-l="en">Free-form surfaces and objects: plants, furniture, sculpted shapes, with materials and textures; walls and slabs can be sent here and back.</p>
+          <p data-l="hu">Szabad formájú felületek és tárgyak: növények, bútorok, formázott alakok, anyagokkal és textúrákkal; a falak és födémek ide küldhetők és vissza.</p></div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <img data-l="en" src="img/en-cad2d.jpg" alt="A plan opened as a 2D drawing" loading="lazy" width="1600" height="900">
+        <img data-l="hu" src="img/hu-cad2d.jpg" alt="Egy alaprajz 2D rajzként megnyitva" loading="lazy" width="1600" height="900">
+        <div style="padding:18px 20px"><h3>2D CAD</h3>
+          <p data-l="en">Turn any plan or section into an editable 2D drawing with layers, hatching and dimensions; import and export DXF, SVG and PDF.</p>
+          <p data-l="hu">Bármely alaprajz vagy metszet szerkeszthető 2D rajzzá alakítható, rétegekkel, sraffozással és méretezéssel; DXF, SVG és PDF be- és kivitel.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ai" class="wrap">
+    <div class="feature" style="margin:0">
+      <div class="txt">
+        <span class="tag"><span data-l="en">AI control</span><span data-l="hu">AI-vezérlés</span></span>
+        <h2><span data-l="en">Let an AI assistant draw with you</span><span data-l="hu">Rajzoljon veled egy AI-asszisztens</span></h2>
+        <p data-l="en">BIM Draw can be controlled over a local REST API and the Model Context Protocol (MCP). Download the small bridge program from the app, start it with Node.js, and AI clients such as Claude can read and edit the model, switch views, take screenshots and drive the plug-in editors. The bridge runs on your computer; the app connects to it only with its key.</p>
+        <p data-l="hu">A BIM Draw helyi REST-API-n és a Model Context Protocolon (MCP) keresztül vezérelhető. Töltsd le az appból a kis híd-programot, indítsd el Node.js-szel, és az AI-kliensek (például a Claude) olvashatják és szerkeszthetik a modellt, nézetet válthatnak, képet készíthetnek, és a beépülő szerkesztőket is kezelhetik. A híd a saját gépeden fut; az app csak a kulcsával csatlakozik hozzá.</p>
+      </div>
+      <div class="card">
+        <pre style="margin:0;white-space:pre-wrap;font:14px/1.5 ui-monospace,Consolas,monospace">npm install
+node bridge.mjs serve
+
+claude mcp add bim-draw -- node bridge.mjs mcp</pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture" class="wrap">
+    <span class="tag"><span data-l="en">Under the hood</span><span data-l="hu">A motorháztető alatt</span></span>
+    <h2><span data-l="en">What builds on what</span><span data-l="hu">Ki mire épül</span></h2>
+    <p class="lead" data-l="en">BIM Draw and its four editors share undo, units, drawing aids, IFC, 2D output and the solid kernels: a fix in one place helps every program.</p>
+    <p class="lead" data-l="hu">A BIM Draw és a négy szerkesztő közösen használja a visszavonást, a mértékegységeket, a rajzsegédeket, az IFC-t, a 2D kimeneteket és a testmodellező magokat: egy javítás minden programnak segít.</p>
+    <iframe class="diagram" data-lang-src="diagram.html" title="What builds on what / Ki mire épül" loading="lazy"></iframe>
+  </section>
+
+  <section class="wrap" style="text-align:center">
+    <h2><span data-l="en">Try it now</span><span data-l="hu">Próbáld ki most</span></h2>
+    <p class="lead" style="margin:0 auto" data-l="en">Opens with a sample house you can explore and change.</p>
+    <p class="lead" style="margin:0 auto" data-l="hu">Egy mintaházzal nyílik meg, amelyet bejárhatsz és módosíthatsz.</p>
+    <div class="actions" style="justify-content:center"><a class="btn" href="app/"><span data-l="en">Open BIM Draw</span><span data-l="hu">BIM Draw megnyitása</span> →</a></div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="y">2026</span> Godritron · <a href="../">godritron.com</a> · <span data-l="en">Szeged, Hungary</span><span data-l="hu">Szeged, Magyarország</span> · <a href="mailto:godritron+info@gmail.com">godritron+info@gmail.com</a></div></footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

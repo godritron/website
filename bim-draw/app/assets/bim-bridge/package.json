@@ -1,0 +1,11 @@
+{
+  "name": "bim-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Helyi híd a bim-draw (web / Electron) vezérléséhez: REST API + MCP-szerver",
+  "type": "module",
+  "bin": { "bim-bridge": "bridge.mjs" },
+  "scripts": { "start": "node bridge.mjs serve", "mcp": "node bridge.mjs mcp" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" }
+}
