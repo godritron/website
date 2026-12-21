@@ -50,3 +50,16 @@ footer{border-top:1px solid var(--ln);padding:28px 0 40px;color:var(--mu);font-s
 [data-l]{display:none!important}
 html[lang=en] [data-l=en],html[lang=hu] [data-l=hu]{display:revert!important}
 @media(max-width:860px){.g2,.g3,.feature,.feature:nth-child(even){grid-template-columns:1fr}.feature:nth-child(even) .txt{order:0}nav.links{display:none}.hero{padding-block:44px 24px}}
+/* the AI control: the bridge diagram and the steps */
+.flowfig{margin:28px 0;background:var(--pa);border:1px solid var(--ln);border-radius:12px;padding:12px;overflow-x:auto}
+svg.flow{display:block;width:100%;min-width:760px;height:auto}
+.flow .fb rect{fill:var(--bg);stroke:var(--ln);stroke-width:1.5}
+.flow .fb.ai rect{stroke:#8b5cf6;stroke-width:2}.flow .fb.br rect{stroke:var(--ac);stroke-width:2.5}.flow .fb.app rect{stroke:var(--ac2);stroke-width:2}
+.flow text{fill:var(--fg);text-anchor:middle;font:14px "Segoe UI",system-ui,sans-serif}
+.flow .ft{font-weight:700;font-size:18px}.flow .fs{fill:var(--mu);font-size:13.5px}.flow .fk{fill:var(--ac);font-weight:600;font-size:13.5px}
+.flow .fa{font-weight:600;fill:var(--ac)}.flow .fl{stroke:var(--mu);stroke-width:2;color:var(--mu);fill:none}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card.step{position:relative;padding-top:44px}.card.step .num{position:absolute;top:14px;left:20px;width:24px;height:24px;border-radius:50%;background:var(--ac);color:#fff;font:700 13px/24px inherit;text-align:center}
+.card.step pre{margin:10px 0 0;padding:8px 10px;background:var(--bg);border-radius:8px;font:12.5px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+ul.can{color:var(--mu);columns:2;column-gap:36px;padding-left:20px}ul.can li{margin:4px 0;break-inside:avoid}
+@media(max-width:860px){.g4{grid-template-columns:1fr 1fr}ul.can{columns:1}}
