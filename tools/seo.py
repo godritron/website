@@ -17,8 +17,8 @@ FONT_R = r'C:\Windows\Fonts\segoeui.ttf'
 PAGES = [
   dict(path='/', file='index.html', img=['bim-draw/img/en-main.jpg', 'takepro3d/img/en-3d.jpg'], og='assets/og-godritron.jpg', name='Godritron',
        title={'en': 'Godritron – design software for building and making', 'hu': 'Godritron – tervezőprogramok építéshez és alkotáshoz'},
-       desc={'en': 'Godritron makes design programs that run in the browser and on the desktop: BIM Draw, the building information modeler with its plug-in editors, and TakePro3D for quantity take-off.',
-             'hu': 'A Godritron böngészőben és asztali gépen futó tervezőprogramokat készít: a BIM Draw épületinformációs modellezőt a beépülő szerkesztőivel, és a TakePro3D mennyiségfelmérőt.'},
+       desc={'en': 'Godritron makes design programs that run in the browser and on the desktop: BIM Draw, the building information modeler with its plug-in editors, TakePro3D for quantity take-off, the IFC Viewer and the Virtual Tour editor.',
+             'hu': 'A Godritron böngészőben és asztali gépen futó tervezőprogramokat készít: a BIM Draw épületinformációs modellezőt a beépülő szerkesztőivel, a TakePro3D mennyiségfelmérőt, az IFC-nézőt és a virtuálistúra-szerkesztőt.'},
        og_sub={'en': 'Design software for building and making', 'hu': ''}),
   dict(path='/bim-draw/', file='bim-draw/index.html', img='bim-draw/img/en-main.jpg', og='assets/og-bim-draw.jpg', name='BIM Draw', app='/bim-draw/app/',
        title={'en': 'BIM Draw – building information modeling in the browser', 'hu': 'BIM Draw – épületinformációs modellezés a böngészőben'},
@@ -32,6 +32,18 @@ PAGES = [
              'hu': 'TakePro3D: hosszak, felületek és térfogatok mérése kép, PDF és DXF terveken, 3D-ben ellenőrizve, felmérésenként összegezve, IFC4, XLSX és HTML kimenettel. Böngészőben fut, MCP-n át AI is vezérelheti.'},
        og_sub={'en': 'Quantity take-off on image, PDF and DXF plans'},
        category='BusinessApplication', features=['Lengths, strip areas, areas, volumes and wall volumes', 'Image, PDF and DXF plans with scale', 'Subtractions such as windows from walls, net in 3D', 'Surveys and summarizers', 'IFC4, XLSX and HTML export', 'AI control through MCP and a REST API']),
+  dict(path='/ifc-viewer/', file='ifc-viewer/index.html', img='ifc-viewer/img/en-main.jpg', og='assets/og-ifc-viewer.jpg', name='IFC Viewer', app='/ifc-viewer/app/',
+       title={'en': 'IFC Viewer – IFC models in the browser: 3D, plan and section', 'hu': 'IFC néző – IFC-modellek a böngészőben: 3D, alaprajz és metszet'},
+       desc={'en': 'IFC Viewer: open IFC models in the browser and see them in 3D, plan and section; search, measure, quantity collectors and properties. The model never leaves your computer.',
+             'hu': 'IFC néző: IFC-modellek megnyitása a böngészőben, 3D-ben, alaprajzban és metszetben; keresés, mérés, mennyiség-gyűjtők és tulajdonságok. A modell nem hagyja el a gépedet.'},
+       og_sub={'en': 'IFC models in the browser: 3D, plan and section'},
+       category='DesignApplication', features=['IFC and .frag files, several at once', '3D, 2D plan and 2D vertical section with movable planes', 'Free clipping planes', 'Spatial tree, categories and search', 'Measurements: dimensions, lengths, areas', 'Quantity collectors from IFC quantities or the geometry', 'Attributes, property sets and quantities']),
+  dict(path='/virtual-tour/', file='virtual-tour/index.html', img='virtual-tour/img/en-tour.jpg', og='assets/og-virtual-tour.jpg', name='Virtual Tour', app='/virtual-tour/app/',
+       title={'en': 'Virtual Tour – virtual tours from 360° photos', 'hu': 'Virtuális túra – túrák 360°-os fotókból'},
+       desc={'en': 'Virtual Tour: build virtual tours from 360° photos on floor plans, link them into walkways, and publish them on any web host. Editor and viewer in the browser.',
+             'hu': 'Virtuális túra: túrák 360°-os fotókból alaprajzokon, átjárókkal összekötve, bármilyen webtárhelyre feltölthetően. Szerkesztő és megjelenítő a böngészőben.'},
+       og_sub={'en': 'Virtual tours from 360° photos'},
+       category='MultimediaApplication', features=['360° photos: JPG, PNG, WebP, AVIF, HDR, EXR and Insta360 .insp', 'Grids and floor plans in 3D', 'Links between the spheres, north and direction', 'Blur brush', 'Tour viewer with compass map and plan', 'Export as a zip that runs on any web host']),
 ]
 
 def p(*a): return os.path.join(SITE, *a)
@@ -97,6 +109,7 @@ Disallow: /bim-draw/diagram.html
 # the assets of the web apps (the apps themselves stay reachable)
 Disallow: /bim-draw/app/assets/
 Disallow: /takepro3d/app/assets/
+Disallow: /ifc-viewer/app/wasm/
 
 Sitemap: {URL}/sitemap.xml
 ''')
@@ -116,12 +129,14 @@ for pg in PAGES:
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + '\n'.join(urls) + '\n</urlset>\n')
 write('llms.txt', f'''# Godritron
 
-> Godritron makes design programs that run in the browser and on the desktop. The projects stay on the user's computer. Both programs can be controlled by AI assistants through a local bridge program (MCP and a REST API).
+> Godritron makes design programs that run in the browser and on the desktop. The projects stay on the user's computer. BIM Draw and TakePro3D can be controlled by AI assistants through a local bridge program (MCP and a REST API).
 
 ## Programs
 
 - [BIM Draw]({URL}/bim-draw/): {PAGES[1]['desc']['en']} Open it: {URL}/bim-draw/app/
 - [TakePro3D]({URL}/takepro3d/): {PAGES[2]['desc']['en']} Open it: {URL}/takepro3d/app/
+- [IFC Viewer]({URL}/ifc-viewer/): {PAGES[3]['desc']['en']} Open it: {URL}/ifc-viewer/app/ (sample model: {URL}/ifc-viewer/sample-house.ifc)
+- [Virtual Tour]({URL}/virtual-tour/): {PAGES[4]['desc']['en']} Open it: {URL}/virtual-tour/app/ (sample tour: {URL}/virtual-tour/app/#/tour?tour=../demo/tour.json)
 
 ## AI control
 
@@ -157,7 +172,7 @@ write('404.html', f'''<!DOCTYPE html>
 <main class="wrap hero" style="min-height:50vh">
   <h1><span data-l="en">This page is not here</span><span data-l="hu">Ez az oldal nincs meg</span></h1>
   <p class="lead"><span data-l="en">The address may have changed. The programs:</span><span data-l="hu">Lehet, hogy megváltozott a cím. A programok:</span></p>
-  <div class="actions"><a class="btn" href="/bim-draw/">BIM Draw</a> <a class="btn ghost" href="/takepro3d/">TakePro3D</a> <a class="btn ghost" href="/">godritron.com</a></div>
+  <div class="actions"><a class="btn" href="/bim-draw/">BIM Draw</a> <a class="btn ghost" href="/takepro3d/">TakePro3D</a> <a class="btn ghost" href="/ifc-viewer/">IFC Viewer</a> <a class="btn ghost" href="/virtual-tour/">Virtual Tour</a> <a class="btn ghost" href="/">godritron.com</a></div>
 </main>
 <footer><div class="wrap">© 2026 Godritron · <a href="mailto:{EMAIL}">{EMAIL}</a></div></footer>
 </body>

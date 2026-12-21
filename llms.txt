@@ -1,11 +1,13 @@
 # Godritron
 
-> Godritron makes design programs that run in the browser and on the desktop. The projects stay on the user's computer. Both programs can be controlled by AI assistants through a local bridge program (MCP and a REST API).
+> Godritron makes design programs that run in the browser and on the desktop. The projects stay on the user's computer. BIM Draw and TakePro3D can be controlled by AI assistants through a local bridge program (MCP and a REST API).
 
 ## Programs
 
 - [BIM Draw](https://godritron.com/bim-draw/): BIM Draw: plans, sections, elevations, 3D, sheets, schedules, cost and thermal checks in the browser, with four plug-in editors (Parametric 3D, Carpenter, Mesh modeler, 2D CAD) and AI control over MCP. Open it: https://godritron.com/bim-draw/app/
 - [TakePro3D](https://godritron.com/takepro3d/): TakePro3D: measure lengths, areas and volumes on image, PDF and DXF plans, see them in 3D, sum them across surveys and export to IFC4, XLSX and HTML. Runs in the browser, controllable by AI over MCP. Open it: https://godritron.com/takepro3d/app/
+- [IFC Viewer](https://godritron.com/ifc-viewer/): IFC Viewer: open IFC models in the browser and see them in 3D, plan and section; search, measure, quantity collectors and properties. The model never leaves your computer. Open it: https://godritron.com/ifc-viewer/app/ (sample model: https://godritron.com/ifc-viewer/sample-house.ifc)
+- [Virtual Tour](https://godritron.com/virtual-tour/): Virtual Tour: build virtual tours from 360° photos on floor plans, link them into walkways, and publish them on any web host. Editor and viewer in the browser. Open it: https://godritron.com/virtual-tour/app/ (sample tour: https://godritron.com/virtual-tour/app/#/tour?tour=../demo/tour.json)
 
 ## AI control
 

@@ -49,6 +49,7 @@ footer{border-top:1px solid var(--ln);padding:28px 0 40px;color:var(--mu);font-s
 /* languages: the elements of the other language are hidden */
 [data-l]{display:none!important}
 html[lang=en] [data-l=en],html[lang=hu] [data-l=hu]{display:revert!important}
+html[lang=en] .btn[data-l=en],html[lang=hu] .btn[data-l=hu]{display:inline-flex!important}
 @media(max-width:860px){.g2,.g3,.feature,.feature:nth-child(even){grid-template-columns:1fr}.feature:nth-child(even) .txt{order:0}nav.links{display:none}.hero{padding-block:44px 24px}}
 /* the AI control: the bridge diagram and the steps */
 .flowfig{margin:28px 0;background:var(--pa);border:1px solid var(--ln);border-radius:12px;padding:12px;overflow-x:auto}

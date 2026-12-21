@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "title": "Sample house",
+ "northDeg": 0,
+ "start": "n-garden",
+ "display": {
+  "toneMapping": "none",
+  "exposure": 0,
+  "hdrMaxWidth": 0,
+  "hotspotColor": "#ffffff",
+  "hotspotOpacity": 0.9
+ },
+ "grids": [
+  {
+   "id": "g-ground",
+   "name": "Ground floor",
+   "plan": {
+    "file": "plans/ground-floor.png",
+    "aspect": 0.7008928571428571,
+    "northDeg": 0,
+    "widthM": 25.681528662420384
+   }
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n-garden",
+   "name": "Garden",
+   "gridId": "g-ground",
+   "pos": [
+    7.9,
+    1.6,
+    4.2
+   ],
+   "yawDeg": 0,
+   "image": "images/n-garden.jpg",
+   "plan": {
+    "u": 0.612921626984127,
+    "v": 0.8166666666666667
+   }
+  },
+  {
+   "id": "n-hall",
+   "name": "Entrance hall",
+   "gridId": "g-ground",
+   "pos": [
+    7.9,
+    1.6,
+    -1.7
+   ],
+   "yawDeg": 0,
+   "image": "images/n-hall.jpg",
+   "plan": {
+    "u": 0.612921626984127,
+    "v": 0.4888888888888889
+   }
+  },
+  {
+   "id": "n-living",
+   "name": "Living room",
+   "gridId": "g-ground",
+   "pos": [
+    3.9,
+    1.6,
+    -2.5
+   ],
+   "yawDeg": 0,
+   "image": "images/n-living.jpg",
+   "plan": {
+    "u": 0.45716765873015874,
+    "v": 0.4444444444444444
+   }
+  },
+  {
+   "id": "n-kitchen",
+   "name": "Kitchen",
+   "gridId": "g-ground",
+   "pos": [
+    7.9,
+    1.6,
+    -5.6
+   ],
+   "yawDeg": 0,
+   "image": "images/n-kitchen.jpg",
+   "plan": {
+    "u": 0.612921626984127,
+    "v": 0.27222222222222225
+   }
+  }
+ ],
+ "links": [
+  {
+   "a": "n-garden",
+   "b": "n-hall",
+   "oneWay": false
+  },
+  {
+   "a": "n-hall",
+   "b": "n-living",
+   "oneWay": false
+  },
+  {
+   "a": "n-hall",
+   "b": "n-kitchen",
+   "oneWay": false
+  },
+  {
+   "a": "n-living",
+   "b": "n-kitchen",
+   "oneWay": false
+  }
+ ]
+}

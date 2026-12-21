@@ -1,0 +1,2 @@
+Ide kerül az exportált túra: tour.json + images/ + plans/ mappák
+(az editorból exportált zip tartalmát csomagold ki ide).

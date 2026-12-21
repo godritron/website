@@ -6,5 +6,6 @@ Disallow: /bim-draw/diagram.html
 # the assets of the web apps (the apps themselves stay reachable)
 Disallow: /bim-draw/app/assets/
 Disallow: /takepro3d/app/assets/
+Disallow: /ifc-viewer/app/wasm/
 
 Sitemap: https://godritron.com/sitemap.xml
