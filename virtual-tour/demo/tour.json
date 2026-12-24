@@ -1,8 +1,8 @@
 {
  "version": 1,
- "title": "Sample house",
+ "title": "Virtual tour",
  "northDeg": 0,
- "start": "n-garden",
+ "start": "ht-260",
  "display": {
   "toneMapping": "none",
   "exposure": 0,
@@ -12,101 +12,267 @@
  },
  "grids": [
   {
-   "id": "g-ground",
+   "id": "g-L-1",
+   "name": "Basement",
+   "plan": {
+    "file": "plans/i-plan-L-1.png",
+    "aspect": 0.9280361173814899,
+    "northDeg": 0,
+    "widthM": 33.225
+   }
+  },
+  {
+   "id": "g-L0",
    "name": "Ground floor",
    "plan": {
-    "file": "plans/ground-floor.png",
-    "aspect": 0.7008928571428571,
+    "file": "plans/i-plan-L0.png",
+    "aspect": 0.9280361173814899,
     "northDeg": 0,
-    "widthM": 25.681528662420384
+    "widthM": 33.225
+   }
+  },
+  {
+   "id": "g-L1",
+   "name": "First floor",
+   "plan": {
+    "file": "plans/i-plan-L1.png",
+    "aspect": 0.9280361173814899,
+    "northDeg": 0,
+    "widthM": 33.225
    }
   }
  ],
  "nodes": [
   {
-   "id": "n-garden",
+   "id": "ht-260",
    "name": "Garden",
-   "gridId": "g-ground",
+   "gridId": "g-L0",
    "pos": [
     7.9,
     1.6,
     4.2
    ],
    "yawDeg": 0,
-   "image": "images/n-garden.jpg",
+   "image": "images/i-ht-260.jpg",
    "plan": {
-    "u": 0.612921626984127,
-    "v": 0.8166666666666667
+    "u": 0.5755906696764485,
+    "v": 0.7956800934033859
    }
   },
   {
-   "id": "n-hall",
+   "id": "ht-261",
    "name": "Entrance hall",
-   "gridId": "g-ground",
+   "gridId": "g-L0",
    "pos": [
-    7.9,
+    7.94,
     1.6,
-    -1.7
+    -2.6
    ],
    "yawDeg": 0,
-   "image": "images/n-hall.jpg",
+   "image": "images/i-ht-261.jpg",
    "plan": {
-    "u": 0.612921626984127,
-    "v": 0.4888888888888889
+    "u": 0.5767945823927765,
+    "v": 0.5751443212038659
    }
   },
   {
-   "id": "n-living",
+   "id": "ht-262",
    "name": "Living room",
-   "gridId": "g-ground",
+   "gridId": "g-L0",
    "pos": [
-    3.9,
+    3.06,
     1.6,
-    -2.5
+    -5.2
    ],
    "yawDeg": 0,
-   "image": "images/n-living.jpg",
+   "image": "images/i-ht-262.jpg",
    "plan": {
-    "u": 0.45716765873015874,
-    "v": 0.4444444444444444
+    "u": 0.4299172310007524,
+    "v": 0.4908218200687553
    }
   },
   {
-   "id": "n-kitchen",
-   "name": "Kitchen",
-   "gridId": "g-ground",
+   "id": "ht-263",
+   "name": "Kitchen-dining",
+   "gridId": "g-L0",
    "pos": [
-    7.9,
+    7.94,
     1.6,
-    -5.6
+    -6.6
    ],
    "yawDeg": 0,
-   "image": "images/n-kitchen.jpg",
+   "image": "images/i-ht-263.jpg",
    "plan": {
-    "u": 0.612921626984127,
-    "v": 0.27222222222222225
+    "u": 0.5767945823927765,
+    "v": 0.44541739638061884
+   }
+  },
+  {
+   "id": "ht-264",
+   "name": "Bedroom 1",
+   "gridId": "g-L1",
+   "pos": [
+    2.64,
+    4.6,
+    -3
+   ],
+   "yawDeg": 0,
+   "image": "images/i-ht-264.jpg",
+   "plan": {
+    "u": 0.41727614747930775,
+    "v": 0.5621716287215412
+   }
+  },
+  {
+   "id": "ht-265",
+   "name": "Gallery / study",
+   "gridId": "g-L1",
+   "pos": [
+    2.64,
+    4.6,
+    -6.9
+   ],
+   "yawDeg": 0,
+   "image": "images/i-ht-265.jpg",
+   "plan": {
+    "u": 0.41727614747930775,
+    "v": 0.43568787701887535
+   }
+  },
+  {
+   "id": "ht-266",
+   "name": "Bathroom",
+   "gridId": "g-L1",
+   "pos": [
+    7.46,
+    4.6,
+    -2.6
+   ],
+   "yawDeg": 0,
+   "image": "images/i-ht-266.jpg",
+   "plan": {
+    "u": 0.5623476297968397,
+    "v": 0.5751443212038659
+   }
+  },
+  {
+   "id": "ht-267",
+   "name": "Bedroom 2",
+   "gridId": "g-L1",
+   "pos": [
+    7.46,
+    4.6,
+    -6.6
+   ],
+   "yawDeg": 0,
+   "image": "images/i-ht-267.jpg",
+   "plan": {
+    "u": 0.5623476297968397,
+    "v": 0.44541739638061884
+   }
+  },
+  {
+   "id": "ht-268",
+   "name": "Hobby / storage",
+   "gridId": "g-L-1",
+   "pos": [
+    2.64,
+    -1.1999999999999997,
+    -5.2
+   ],
+   "yawDeg": 0,
+   "image": "images/i-ht-268.jpg",
+   "plan": {
+    "u": 0.41727614747930775,
+    "v": 0.4908218200687553
+   }
+  },
+  {
+   "id": "ht-269",
+   "name": "Laundry / utility",
+   "gridId": "g-L-1",
+   "pos": [
+    7.56,
+    -1.1999999999999997,
+    -5.2
+   ],
+   "yawDeg": 0,
+   "image": "images/i-ht-269.jpg",
+   "plan": {
+    "u": 0.5653574115876598,
+    "v": 0.4908218200687553
    }
   }
  ],
  "links": [
   {
-   "a": "n-garden",
-   "b": "n-hall",
+   "a": "ht-260",
+   "b": "ht-261",
    "oneWay": false
   },
   {
-   "a": "n-hall",
-   "b": "n-living",
+   "a": "ht-261",
+   "b": "ht-263",
    "oneWay": false
   },
   {
-   "a": "n-hall",
-   "b": "n-kitchen",
+   "a": "ht-262",
+   "b": "ht-263",
    "oneWay": false
   },
   {
-   "a": "n-living",
-   "b": "n-kitchen",
+   "a": "ht-264",
+   "b": "ht-265",
+   "oneWay": false
+  },
+  {
+   "a": "ht-265",
+   "b": "ht-267",
+   "oneWay": false
+  },
+  {
+   "a": "ht-266",
+   "b": "ht-267",
+   "oneWay": false
+  },
+  {
+   "a": "ht-268",
+   "b": "ht-269",
+   "oneWay": false
+  },
+  {
+   "a": "ht-261",
+   "b": "ht-269",
+   "oneWay": false
+  },
+  {
+   "a": "ht-261",
+   "b": "ht-266",
+   "oneWay": false
+  },
+  {
+   "a": "ht-262",
+   "b": "ht-268",
+   "oneWay": false
+  },
+  {
+   "a": "ht-262",
+   "b": "ht-265",
+   "oneWay": false
+  },
+  {
+   "a": "ht-263",
+   "b": "ht-269",
+   "oneWay": false
+  },
+  {
+   "a": "ht-263",
+   "b": "ht-267",
+   "oneWay": false
+  },
+  {
+   "a": "ht-264",
+   "b": "ht-262",
    "oneWay": false
   }
  ]
