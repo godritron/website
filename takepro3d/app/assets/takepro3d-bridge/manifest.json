@@ -541,7 +541,7 @@
     },
     {
       "name": "create_element",
-      "description": "Draw a new element in a survey (coordinates in meters in the survey world system; a plan background occupies the rectangle from (0,0) to (widthMeters, heightMeters), see list_plans). Returns the element with its quantities. Refused (plan_not_scaled) while a visible background plan of the survey has no scale.",
+      "description": "Draw a new element in a survey (coordinates in meters in the survey world system; a plan background occupies the rectangle from (0,0) to (widthMeters, heightMeters), see list_plans). Returns the element with its quantities. Refused (plan_not_scaled) while a visible background plan of the survey has no scale. HOLES AND OPENINGS (window, door, stair void, cut-out) are elements with subtractFrom: their quantity is deducted from that element, which must have the same dimension. For a window or door in a wall use add_opening; for a hole in an area: {kind:\"area\", subtractFrom:\"<area id>\", vertices:[…]}.",
       "input": {
         "type": "object",
         "properties": {
@@ -633,6 +633,60 @@
         "required": [
           "kind",
           "vertices"
+        ]
+      }
+    },
+    {
+      "name": "add_opening",
+      "description": "Cut an opening (window, door, hole) into a wall-like element (stripVolume, stripArea or length): it creates a subtraction of the same kind and thickness on a straight segment of the element, so no coordinates are needed. Returns the opening and the host with its new net quantity. Example, a 1.2 × 1.5 m window, 2 m from the start of the first wall side, sill 0.9 m: {elementId:\"<wall id>\", distance:2, width:1.2, height:1.5, sill:0.9}. For a hole in an area or volume element use create_element with subtractFrom.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "surveyId": {
+            "type": "string",
+            "description": "Survey id. Defaults to the currently selected survey."
+          },
+          "elementId": {
+            "type": "string",
+            "description": "The wall (element) that gets the opening"
+          },
+          "segment": {
+            "type": "number",
+            "description": "Segment of the element: 0 = from vertex 0 to vertex 1 (default 0)",
+            "minimum": 0
+          },
+          "distance": {
+            "type": "number",
+            "description": "Distance of the near edge of the opening from the start of the segment, along it (m)",
+            "minimum": 0
+          },
+          "width": {
+            "type": "number",
+            "description": "Width of the opening along the wall (m)",
+            "minimum": 0
+          },
+          "height": {
+            "type": "number",
+            "description": "Height of the opening (m); required for stripVolume",
+            "minimum": 0
+          },
+          "sill": {
+            "type": "number",
+            "description": "Height of the bottom of the opening above the bottom of the wall (m, default 0: a door); stripVolume only"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the opening, e.g. \"Window 1\""
+          },
+          "color": {
+            "type": "string",
+            "description": "CSS color"
+          }
+        },
+        "required": [
+          "elementId",
+          "distance",
+          "width"
         ]
       }
     },
@@ -743,7 +797,7 @@
     },
     {
       "name": "set_subtraction",
-      "description": "Make an element a subtraction from another element of the same dimension (parentId), or remove the subtraction (parentId = null).",
+      "description": "Make an existing element a hole / opening (window, door, cut-out) in another element of the same dimension, i.e. subtract its quantity from it (parentId), or remove the subtraction (parentId = null).",
       "input": {
         "type": "object",
         "properties": {
@@ -909,6 +963,7 @@
             "enum": [
               "select",
               "calibrate",
+              "opening",
               "length",
               "stripArea",
               "area",
